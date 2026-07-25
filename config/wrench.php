@@ -60,4 +60,18 @@ return [
 
     'trust_project' => env('TINKER_TRUST_PROJECT', 'always'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | PsySH Process Forking (pcntl)
+    |--------------------------------------------------------------------------
+    |
+    | PsySH can fork before each statement so a fatal error does not kill the
+    | REPL. That fork is unsafe with macOS CoreFoundation / IOKit, which MPSSE,
+    | FTDI, and libusb touch. Keep this false for hardware work; set true only
+    | if you need fatal isolation and are not opening native device handles.
+    |
+    */
+
+    'use_pcntl' => env('WRENCH_USE_PCNTL', false),
+
 ];

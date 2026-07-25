@@ -3,7 +3,7 @@
     "description": "REPL for the ScrapyardIO framework.",
     "keywords": ["wrench", "repl", "psysh", "scrapyard-io"],
     "license": "MIT",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "authors": [
         {
             "name": "Angel Gonzalez",

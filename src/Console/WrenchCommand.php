@@ -54,6 +54,10 @@ class WrenchCommand extends Command
         $appConfig = $this->getScrapyardIO()->make('config');
         $config->setTrustProject($appConfig->get('wrench.trust_project'));
 
+        // Hardware IO (MPSSE/FTDI/libusb) is unsafe after pcntl_fork on macOS.
+        // Default off; opt in via wrench.use_pcntl / WRENCH_USE_PCNTL.
+        $config->setUsePcntl((bool) $appConfig->get('wrench.use_pcntl', false));
+
         $config->getPresenter()->addCasters(
             $this->getCasters()
         );
