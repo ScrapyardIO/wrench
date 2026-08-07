@@ -58,7 +58,7 @@ return [
     |
     */
 
-    'trust_project' => env('TINKER_TRUST_PROJECT', 'always'),
+    'trust_project' => env('WRENCH_TRUST_PROJECT', env('TINKER_TRUST_PROJECT', 'always')),
 
     /*
     |--------------------------------------------------------------------------

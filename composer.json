@@ -3,7 +3,7 @@
     "description": "REPL for the ScrapyardIO framework.",
     "keywords": ["wrench", "repl", "psysh", "scrapyard-io"],
     "license": "MIT",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "authors": [
         {
             "name": "Angel Gonzalez",
@@ -14,10 +14,10 @@
         }
     ],
     "require": {
-        "php": "^8.3|^8.4|^8.5",
-        "fabricate/console": "^0.6.0",
-        "fabricate/contracts": "^0.6.0",
-        "fabricate/nuts-and-bolts": "^0.6.0",
+        "php": "^8.4|^8.5|^8.6",
+        "fabricate/console": "^0.7.0",
+        "fabricate/contracts": "^0.7.0",
+        "fabricate/nuts-and-bolts": "^0.7.0",
         "psy/psysh": "^0.12.0",
         "symfony/var-dumper": "^5.4|^6.0|^7.0|^8.0"
     },
@@ -27,7 +27,8 @@
         "phpunit/phpunit": "^10.5|^11.5"
     },
     "suggest": {
-        "fabricate/database": "The Illuminate Database package (^8.0|^9.0|^10.0|^11.0|^12.0|^13.0)."
+        "scrapyard-io/framework": "Required host application framework (^0.7).",
+        "fabricate/database": "Eloquent model casting when Database is restored (^0.7)."
     },
     "autoload": {
         "psr-4": {
@@ -43,7 +44,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "0.6.x-dev"
+            "dev-master": "0.7.x-dev"
         },
         "scrapyard-io": {
             "providers": [

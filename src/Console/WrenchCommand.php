@@ -11,7 +11,7 @@ use Psy\VersionUpdater\Checker;
 use ScrapyardIO\Wrench\ClassAliasAutoloader;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\InputArgument;
-use Fabricate\Contracts\Chassis\BindingResolutionException;
+use Fabricate\Chassis\Exceptions\BindingResolutionException;
 
 class WrenchCommand extends Command
 {
@@ -137,14 +137,8 @@ class WrenchCommand extends Command
     {
         $casters = [
             'Fabricate\NutsAndBolts\Collection' => 'ScrapyardIO\Wrench\WrenchCaster::castCollection',
-            'Fabricate\NutsAndBolts\HtmlString' => 'ScrapyardIO\Wrench\WrenchCaster::castHtmlString',
             'Fabricate\NutsAndBolts\Stringable' => 'ScrapyardIO\Wrench\WrenchCaster::castStringable',
         ];
-
-        /*
-        if (class_exists('Fabricate\Database\Eloquent\Model')) {
-            $casters['Fabricate\Database\Eloquent\Model'] = 'ScrapyardIO\Wrench\WrenchCaster::castModel';
-        }*/
 
         if (class_exists('Fabricate\Process\ProcessResult')) {
             $casters['Fabricate\Process\ProcessResult'] = 'ScrapyardIO\Wrench\WrenchCaster::castProcessResult';

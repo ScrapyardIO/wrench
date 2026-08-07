@@ -12,7 +12,7 @@ ScrapyardIO Wrench is a powerful REPL for the ScrapyardIO framework.
 
 ## Official Documentation
 
-Documentation for Wrench can be found on the [ScrapyardIO website](/https://scrapyard-io.projectsaturnstudios.com/docs/workshop#wrench).
+Documentation for Wrench can be found on the [ScrapyardIO website](https://scrapyard-io.projectsaturnstudios.com/docs/workshop#wrench).
 
 ## Contributing
 

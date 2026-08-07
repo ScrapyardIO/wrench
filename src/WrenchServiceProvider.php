@@ -2,11 +2,12 @@
 
 namespace ScrapyardIO\Wrench;
 
+use Fabricate\Chassis\Exceptions\BindingResolutionException;
+use Fabricate\Contracts\Core\Program;
+use Fabricate\Core\Console\AboutCommand;
+use Fabricate\NutsAndBolts\Contracts\DeferrableProvider;
 use Fabricate\NutsAndBolts\ServiceProvider;
 use ScrapyardIO\Wrench\Console\WrenchCommand;
-use Fabricate\Core\Machine as ScrapyardIOMachine;
-use Fabricate\Contracts\NutsAndBolts\DeferrableProvider;
-use Fabricate\Contracts\Chassis\BindingResolutionException;
 
 class WrenchServiceProvider extends ServiceProvider implements DeferrableProvider
 {
@@ -15,9 +16,10 @@ class WrenchServiceProvider extends ServiceProvider implements DeferrableProvide
      *
      * @return void
      */
-    public function register(): void {
-        $this->program->singleton('command.wrench', function () {
-            return new WrenchCommand();
+    public function register(): void
+    {
+        $this->container->singleton('command.wrench', function () {
+            return new WrenchCommand;
         });
 
         $this->commands(['command.wrench']);
@@ -27,22 +29,35 @@ class WrenchServiceProvider extends ServiceProvider implements DeferrableProvide
      * Boot the service provider.
      *
      * @return void
+     *
      * @throws BindingResolutionException
      */
-    public function boot(): void {
+    public function boot(): void
+    {
         $source = realpath($raw = __DIR__.'/../config/wrench.php') ?: $raw;
 
-        if ($this->program instanceof ScrapyardIOMachine && $this->program->runningInConsole()) {
-            $this->publishes([$source => $this->program->configPath('wrench.php')]);
+        $inConsole = PHP_SAPI === 'cli' || PHP_SAPI === 'phpdbg';
+
+        if ($inConsole && $this->container instanceof Program) {
+            $this->publishes([$source => $this->container->configPath('wrench.php')]);
         }
 
         $this->mergeConfigFrom($source, 'wrench');
+
+        AboutCommand::add('Environment', [
+            'Wrench Installed' => AboutCommand::format(
+                true,
+                console: fn ($value) => $value
+                    ? '<fg=green;options=bold>YES</>'
+                    : '<fg=yellow;options=bold>NO</>',
+            ),
+        ]);
     }
 
     /**
      * Get the services provided by the provider.
      *
-     * @return array
+     * @return array<int, string>
      */
     public function provides(): array
     {
